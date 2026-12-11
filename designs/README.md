@@ -1,0 +1,30 @@
+# Site designs
+
+The template starts with the Rhea renderer base. Select a base with `theme.base` in `docs/docs.json`. The bases have the names of moons of Saturn.
+
+| Base | Layout | Default Ask AI button |
+| --- | --- | --- |
+| `rhea` | Full-width page with a header that spans the window. A slash follows the logo, header tabs have pill-shaped backgrounds, and the current sidebar page has a filled row. | Floating |
+| `phoebe` | Centered page with the standard sidebar and table of contents. | Header |
+| `tethys` | Full-width page without a logo row in the header. The logo, the search field, and the theme toggle are at the top of the sidebar. The sidebar has guide lines, and code blocks have frames. Its grays take a trace of your primary color. | Header |
+| `mimas` | One-row header on a page up to 1920px wide. The search field and the Ask AI button form one control in the middle of the header, the tabs are at the top of the sidebar, and each page has an "Ask a question" bar at the bottom. The light-mode page is white, the current sidebar page has a tinted row, the page actions are beside the title, and code blocks have frames. | Header |
+
+`rhea` replaces the former `modern` base, and `phoebe` replaces the former `classic` base. The former names still work.
+
+Each base uses your colors, fonts, logo, and dark mode settings. Each shows the SaturnDocs logo credit below the article. Set `footer.attribution` to `text` or `off` to change it. Give each navigation group and page an icon in `docs/docs.json`.
+
+## Switch bases
+
+Run the command from the repository root.
+
+```sh
+node designs/apply.mjs phoebe
+```
+
+Use `rhea` to switch back. To apply a base to another docs folder, pass its path after the base name.
+
+Each kit's `settings.json` selects the base, the fonts, and the page background. It also clears the previous assistant placement and attribution. Set your own fonts and `background` again after you switch. A `null` value removes a setting. Set `ai.triggerPlacement` or `footer.attribution` after switching to override the base defaults.
+
+The renderer supplies the base CSS. Add your own rules to `docs/public/theme.css`. The switch script removes unchanged stylesheets from earlier Modern kits. It stops if the stylesheet contains custom edits. To keep your stylesheet, edit `theme.base` directly. Use `--force` with the script only to remove the stylesheet and apply the kit settings.
+
+Run the site check before pushing your changes.
